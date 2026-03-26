@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Foot5Star & News Hub{% endblock %}
+
+{% block content %}
+    <div class="mb-8 flex justify-between items-center">
+        <div>
+            <h1 class="text-4xl font-bold mb-2">🔐 Admin Dashboard</h1>
+            <p class="text-gray-500">Manage posts and quizzes</p>
+        </div>
+        <div class="flex gap-3">
+            <span class="text-sm text-gray-600">Logged in as: <strong>{{ session.username }}</strong></span>
+            <a href="/admin/logout" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition text-sm">
+                <i class="fas fa-sign-out-alt mr-1"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid md:grid-cols-5 gap-4 mb-8">
+        <a href="/admin/post/add" class="bg-indigo-600 text-white p-6 rounded-xl hover:bg-indigo-700 transition text-center">
+            <i class="fas fa-plus-circle text-3xl mb-2"></i>
+            <p class="font-semibold">Add New Post</p>
+        </a>
+        <a href="/admin/quiz/add" class="bg-amber-600 text-white p-6 rounded-xl hover:bg-amber-700 transition text-center">
+            <i class="fas fa-poll text-3xl mb-2"></i>
+            <p class="font-semibold">Add New Quiz</p>
+        </a>
+        <a href="/admin/ads" class="bg-green-600 text-white p-6 rounded-xl hover:bg-green-700 transition text-center">
+            <i class="fas fa-ad text-3xl mb-2"></i>
+            <p class="font-semibold">Manage Ads</p>
+        </a>
+        <a href="/admin/settings" class="bg-purple-600 text-white p-6 rounded-xl hover:bg-purple-700 transition text-center">
+            <i class="fas fa-cog text-3xl mb-2"></i>
+            <p class="font-semibold">Site Settings</p>
+        </a>
+        <a href="/admin/change-password" class="bg-blue-600 text-white p-6 rounded-xl hover:bg-blue-700 transition text-center">
+            <i class="fas fa-key text-3xl mb-2"></i>
+            <p class="font-semibold">Change Password</p>
+        </a>
+    </div>
+    
+    <!-- Additional Actions -->
+    <div class="grid md:grid-cols-2 gap-4 mb-8">
+        <a href="/admin/subscribers" class="bg-teal-600 text-white p-6 rounded-xl hover:bg-teal-700 transition text-center">
+            <i class="fas fa-users text-3xl mb-2"></i>
+            <p class="font-semibold">View Subscribers</p>
+            <p class="text-sm opacity-90 mt-1">{{ subscriber_count }} total</p>
+        </a>
+    </div>
+
+    <!-- Posts Section -->
+    <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">Posts ({{ posts|length }})</h2>
+        </div>
+        {% if posts %}
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for post in posts %}
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3">
+                                    <div class="font-medium">{{ post.title }}</div>
+                                    <div class="text-sm text-gray-500">{{ post.content[:50] }}...</div>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2 py-1 text-xs rounded-full 
+                                        {% if post.category == 'football' %}bg-indigo-100 text-indigo-800
+                                        {% elif post.category == 'predictions' %}bg-indigo-100 text-indigo-800
+                                        {% else %}bg-indigo-100 text-indigo-800{% endif %}">
+                                        {{ post.category }}
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-500">{{ post.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td class="px-4 py-3">
+                                    <div class="flex gap-2">
+                                        <a href="/admin/post/edit/{{ post.id }}" class="text-indigo-600 hover:text-indigo-800" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="/admin/post/{{ post.id }}/ads" class="text-green-600 hover:text-green-800" title="Manage Ads">
+                                            <i class="fas fa-ad"></i>
+                                        </a>
+                                        <form method="POST" action="/admin/post/delete/{{ post.id }}" class="inline" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                            <button type="submit" class="text-red-600 hover:text-red-800" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-gray-500 text-center py-8">No posts yet. <a href="/admin/post/add" class="text-indigo-600 hover:underline">Add your first post</a></p>
+        {% endif %}
+    </div>
+
+    <!-- Quizzes Section -->
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">Quizzes ({{ quizzes|length }})</h2>
+        </div>
+        {% if quizzes %}
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Question</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Votes</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for quiz in quizzes %}
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3">
+                                    <div class="font-medium">{{ quiz.question }}</div>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-500">
+                                    {{ quiz.votes1 + quiz.votes2 + quiz.votes3 + quiz.votes4 }} total votes
+                                </td>
+                                <td class="px-4 py-3">
+                                    {% if quiz.active %}
+                                        <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>
+                                    {% else %}
+                                        <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-800">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-3">
+                                    <div class="flex gap-2">
+                                        <a href="/admin/quiz/edit/{{ quiz.id }}" class="text-indigo-600 hover:text-indigo-800" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="/admin/quiz/{{ quiz.id }}/ads" class="text-green-600 hover:text-green-800" title="Manage Ads">
+                                            <i class="fas fa-ad"></i>
+                                        </a>
+                                        <form method="POST" action="/admin/quiz/delete/{{ quiz.id }}" class="inline" onsubmit="return confirm('Are you sure you want to delete this quiz?');">
+                                            <button type="submit" class="text-red-600 hover:text-red-800" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-gray-500 text-center py-8">No quizzes yet. <a href="/admin/quiz/add" class="text-indigo-600 hover:underline">Add your first quiz</a></p>
+        {% endif %}
+    </div>
+{% endblock %}
+

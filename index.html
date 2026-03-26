@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foot5Star & News Hub | Global Football</title>
+    <!-- Font Awesome 6 + Google Fonts Inter -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- custom smoothness -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+        * { font-family: 'Inter', system-ui, sans-serif; }
+        .card-hover { transition: all 0.2s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+        .poll-option:hover { background: #f3f4f6; cursor: pointer; }
+        .ad-spot { background: linear-gradient(145deg, #f9fafb, #f3f4f6); border: 1px dashed #d1d5db; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- ========== HEADER (new name: Foot5Star & News Hub) ========== -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-30 backdrop-blur-sm bg-white/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo + brand - removed Kenya reference -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl font-black text-indigo-700">⚽ F5<span class="text-amber-600">★</span>N</span>
+                    <span class="hidden md:block text-sm font-medium text-gray-500 border-l border-gray-300 pl-3">Foot5Star & News Hub</span>
+                </div>
+                
+                <!-- Desktop menu (same structure) -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2 font-medium">
+                    <a href="#" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Home</a>
+                    <a href="#" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Football</a>
+                    <a href="#" class="px-4 py-2 rounded-full text-amber-700 bg-amber-50 font-semibold">Predictions</a>
+                    <a href="#" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Trending News</a>
+                    <a href="#" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Quiz</a>
+                    <a href="#" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Contact</a>
+                </nav>
+                
+                <!-- Mobile + social icons (generic) -->
+                <div class="flex items-center gap-2">
+                    <a href="#" class="hidden sm:block text-gray-500 hover:text-indigo-600"><i class="fab fa-whatsapp text-xl"></i></a>
+                    <a href="#" class="hidden sm:block text-gray-500 hover:text-indigo-600"><i class="fab fa-x-twitter text-xl"></i></a>
+                    <button class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========== HERO CAROUSEL (Top 3 Football + Top 3 Trending) - no Kenya ========== -->
+        <section class="mb-10">
+            <div class="grid lg:grid-cols-3 gap-5">
+                <!-- football hero (larger on left) -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-xl font-bold border-l-4 border-indigo-600 pl-3">⚽ top football stories</h2>
+                        <a href="#" class="text-sm text-indigo-700 hover:underline">view all <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <!-- card 1 (large) - Lamine Yamal (international) -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-md card-hover col-span-2 sm:col-span-1 relative">
+                            <img src="https://placehold.co/600x400/145A32/white?text=Lamine+Yamal+⚡" class="w-full h-48 object-cover" alt="yamal">
+                            <div class="p-4">
+                                <span class="text-xs font-semibold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">hat-trick hero</span>
+                                <h3 class="font-bold text-lg mt-2">Lamine Yamal scores first hat‑trick! 🔥</h3>
+                                <p class="text-gray-500 text-sm mt-1">Barcelona stuns rivals with 17yo wonderkid show.</p>
+                                <div class="flex justify-between items-center mt-3 text-sm text-gray-400">
+                                    <span><i class="far fa-clock mr-1"></i> 2h ago</span>
+                                    <span><i class="far fa-share-from-square"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- card 2 - EPL (international) -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow card-hover">
+                            <img src="https://placehold.co/600x400/2C3E50/white?text=EPL+recap" class="w-full h-32 object-cover" alt="epl">
+                            <div class="p-3">
+                                <h4 class="font-semibold">EPL: Arsenal late winner keeps title race alive</h4>
+                                <div class="flex justify-between text-xs text-gray-400 mt-2"><span>5h ago</span> <i class="far fa-bookmark"></i></div>
+                            </div>
+                        </div>
+                        <!-- card 3 - La Liga -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow card-hover">
+                            <img src="https://placehold.co/600x400/8B4513/white?text=La+liga" class="w-full h-32 object-cover" alt="laliga">
+                            <div class="p-3">
+                                <h4 class="font-semibold">La Liga highlights: Real Madrid survive scare</h4>
+                                <div class="flex justify-between text-xs text-gray-400 mt-2"><span>8h ago</span> <i class="far fa-bookmark"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- trending news column (top 3 global/entertainment) - removed Kenya specific -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-xl font-bold border-l-4 border-amber-500 pl-3">🔥 global trending</h2>
+                        <a href="#" class="text-sm text-amber-600 hover:underline">all news <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
+                    </div>
+                    <div class="space-y-4">
+                        <!-- item 1 - international news flavour -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm flex gap-3 card-hover">
+                            <div class="w-16 h-16 bg-amber-100 rounded-lg flex-shrink-0 flex items-center justify-center text-3xl">🌍</div>
+                            <div>
+                                <p class="font-semibold">G7 summit: leaders reach climate deal</p>
+                                <span class="text-xs text-gray-400">45 mins ago · 1.8k shares</span>
+                            </div>
+                        </div>
+                        <!-- item 2 -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm flex gap-3 card-hover">
+                            <div class="w-16 h-16 bg-purple-100 rounded-lg flex-shrink-0 flex items-center justify-center text-3xl">🎬</div>
+                            <div>
+                                <p class="font-semibold">Oppenheimer wins best picture at Oscars</p>
+                                <span class="text-xs text-gray-400">2 hours ago · trending</span>
+                            </div>
+                        </div>
+                        <!-- item 3 -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm flex gap-3 card-hover">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex-shrink-0 flex items-center justify-center text-3xl">📱</div>
+                            <div>
+                                <p class="font-semibold">iPhone 16 leaks: new AI features revealed</p>
+                                <span class="text-xs text-gray-400">3 hours ago · 2k comments</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- tiny ad spot inside hero -->
+                    <div class="mt-5 ad-spot rounded-xl p-3 text-center text-sm text-gray-500">
+                        <i class="fas fa-ad text-indigo-600 mr-1"></i> Ad: Bet365 odds boost <span class="font-mono">→</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PREDICTIONS + QUIZ/POLL hybrid ========== -->
+        <section class="mb-12 grid lg:grid-cols-4 gap-6">
+            <!-- left block: predictions card (3/4 width) -->
+            <div class="lg:col-span-3 bg-gradient-to-br from-amber-50 to-white border border-amber-200 rounded-3xl p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-xl font-bold text-amber-800"><i class="fas fa-calendar-check mr-2"></i> Today's matches & predictions</h2>
+                    <span class="bg-white px-4 py-1.5 rounded-full text-sm font-medium shadow-sm">💰 place bet</span>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <!-- match 1 - international clubs -->
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-amber-100">
+                        <div class="flex justify-between items-center text-sm font-semibold"><span>Real Madrid</span> <span class="text-gray-400">vs</span> <span>Bayern</span></div>
+                        <div class="text-xs text-gray-500 mt-1">19:45 CET</div>
+                        <div class="flex gap-2 mt-3">
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">2.10</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">3.50</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">2.90</span>
+                        </div>
+                        <a href="#" class="block text-center bg-indigo-600 hover:bg-indigo-700 text-white text-sm mt-3 py-2 rounded-xl font-medium">Bet via Bet365 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i></a>
+                    </div>
+                    <!-- match 2 -->
+                    <div class="bg-white/80 rounded-xl p-4 border border-amber-100">
+                        <div class="flex justify-between items-center text-sm font-semibold"><span>Liverpool</span> <span class="text-gray-400">vs</span> <span>Atalanta</span></div>
+                        <div class="text-xs text-gray-500 mt-1">20:00 CET</div>
+                        <div class="flex gap-2 mt-3">
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">1.95</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">3.60</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">3.20</span>
+                        </div>
+                        <a href="#" class="block text-center bg-indigo-600 hover:bg-indigo-700 text-white text-sm mt-3 py-2 rounded-xl font-medium">Bet via Betwinner <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i></a>
+                    </div>
+                    <!-- match 3 -->
+                    <div class="bg-white/80 rounded-xl p-4 border border-amber-100">
+                        <div class="flex justify-between items-center text-sm font-semibold"><span>PSG</span> <span class="text-gray-400">vs</span> <span>Dortmund</span></div>
+                        <div class="text-xs text-gray-500 mt-1">21:00 CET</div>
+                        <div class="flex gap-2 mt-3">
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">2.20</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">3.40</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-xs">2.75</span>
+                        </div>
+                        <a href="#" class="block text-center bg-indigo-600 hover:bg-indigo-700 text-white text-sm mt-3 py-2 rounded-xl font-medium">Bet via Betfair <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i></a>
+                    </div>
+                </div>
+                <!-- extra affiliate hint -->
+                <div class="text-xs text-gray-400 mt-4 flex gap-3"><span><i class="fas fa-info-circle"></i> odds subject to change</span><span class="font-medium text-amber-600">affiliate links →</span></div>
+            </div>
+
+            <!-- right block: QUIZ / POLL section -->
+            <div class="bg-white border border-gray-200 rounded-3xl p-5 shadow-sm flex flex-col">
+                <h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-square-poll-vertical text-indigo-600"></i> Poll: Who will score next?</h3>
+                <div class="mt-4 space-y-3">
+                    <div class="poll-option border rounded-xl p-3 flex justify-between items-center">
+                        <span>⚡ Lamine Yamal</span>
+                        <span class="bg-gray-100 text-sm px-3 py-1 rounded-full">42%</span>
+                    </div>
+                    <div class="poll-option border rounded-xl p-3 flex justify-between items-center bg-indigo-50 border-indigo-300">
+                        <span>🐢 Kylian Mbappé</span>
+                        <span class="bg-indigo-200 text-sm px-3 py-1 rounded-full">38%</span>
+                    </div>
+                    <div class="poll-option border rounded-xl p-3 flex justify-between items-center">
+                        <span>🦋 Jude Bellingham</span>
+                        <span class="bg-gray-100 text-sm px-3 py-1 rounded-full">20%</span>
+                    </div>
+                </div>
+                <div class="mt-4 text-xs text-gray-400 border-t pt-3 flex justify-between">
+                    <span>👥 2,451 votes</span>
+                    <span class="text-indigo-600 font-medium"><i class="far fa-clock"></i> poll ends 23:59</span>
+                </div>
+                <!-- extra tiny quiz link -->
+                <div class="mt-3 bg-amber-50 p-3 rounded-xl flex items-center justify-between">
+                    <span class="font-medium text-sm">⚽ quiz: predict top scorer UCL?</span>
+                    <button class="bg-amber-200 px-4 py-1.5 rounded-full text-xs font-semibold">play</button>
+                </div>
+                <!-- reward ad mock -->
+                <div class="mt-3 text-center text-xs text-gray-400 border-t pt-2">📺 reward: watch ad for bonus</div>
+            </div>
+        </section>
+
+        <!-- ========== FOOTBALL + TRENDING NEWS (no Kenya) ========== -->
+        <section class="grid lg:grid-cols-2 gap-8 mb-12">
+            <!-- Football latest 3-5 posts -->
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-indigo-800"><i class="fas fa-futbol mr-2 text-indigo-600"></i> latest football</h2>
+                    <a href="/football" class="text-indigo-600 text-sm font-medium hover:underline">more matches</a>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex gap-4 card-hover">
+                        <div class="w-20 h-20 bg-indigo-100 rounded-xl flex-shrink-0 overflow-hidden"><img src="https://placehold.co/200x150/2E7D32/white?text=UCL" class="object-cover"></div>
+                        <div><h4 class="font-semibold">Real Madrid edge Bayern in semi first leg</h4><p class="text-sm text-gray-500 mt-1">Vinicius Jr scores twice at Bernabeu...</p><span class="text-xs text-gray-400">3 hours ago · 112 comments</span></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex gap-4 card-hover">
+                        <div class="w-20 h-20 bg-blue-100 rounded-xl flex-shrink-0 overflow-hidden"><img src="https://placehold.co/200x150/1A5F7A/white?text=EPL" class="object-cover"></div>
+                        <div><h4 class="font-semibold">EPL: Man City close gap with 3-0 win</h4><p class="text-sm text-gray-500 mt-1">Haaland back in scoresheet...</p><span class="text-xs text-gray-400">6h ago · 89 shares</span></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex gap-4 card-hover">
+                        <div class="w-20 h-20 bg-amber-100 rounded-xl flex-shrink-0 overflow-hidden"><img src="https://placehold.co/200x150/AF8C5D/white?text=Serie+A" class="object-cover"></div>
+                        <div><h4 class="font-semibold">Inter Milan clinch derby bragging rights</h4><p class="text-sm text-gray-500 mt-1">Lautaro Martinez strike enough...</p><span class="text-xs text-gray-400">yesterday · 34 comments</span></div>
+                    </div>
+                </div>
+                <!-- inline AdSense mock -->
+                <div class="mt-6 ad-spot rounded-xl py-4 text-center text-gray-400 text-sm">📢 Google AdSense (banner) – new football boots</div>
+            </div>
+
+            <!-- Trending global news (no Kenya) -->
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-amber-700"><i class="fas fa-bolt mr-2 text-amber-500"></i> viral world news</h2>
+                    <a href="/news" class="text-amber-600 text-sm font-medium hover:underline">see all</a>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex gap-4 card-hover">
+                        <div class="w-20 h-20 bg-red-100 rounded-xl flex items-center justify-center text-3xl">🔥</div>
+                        <div><h4 class="font-semibold">Biden announces new climate investments</h4><p class="text-sm text-gray-500 mt-1">$7 billion for solar projects...</p><span class="text-xs text-gray-400">1 hour ago · 3.1k reactions</span></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex gap-4 card-hover">
+                        <div class="w-20 h-20 bg-pink-100 rounded-xl flex items-center justify-center text-3xl">🎵</div>
+                        <div><h4 class="font-semibold">Taylor Swift breaks Spotify record</h4><p class="text-sm text-gray-500 mt-1">The Tortured Poets Department surpasses 1B streams...</p><span class="text-xs text-gray-400">3 hours ago · trending #1</span></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex gap-4 card-hover">
+                        <div class="w-20 h-20 bg-indigo-100 rounded-xl flex items-center justify-center text-3xl">📺</div>
+                        <div><h4 class="font-semibold">Ricky Gervais new Netflix special out</h4><p class="text-sm text-gray-500 mt-1">'Armageddon' gets mixed reviews...</p><span class="text-xs text-gray-400">6 hours ago · 2.3k shares</span></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex gap-4 card-hover">
+                        <div class="w-20 h-20 bg-emerald-100 rounded-xl flex items-center justify-center text-3xl">🚀</div>
+                        <div><h4 class="font-semibold">SpaceX Starship test flight successful</h4><p class="text-sm text-gray-500 mt-1">Booster lands in Gulf of Mexico...</p><span class="text-xs text-gray-400">yesterday · 1.1k comments</span></div>
+                    </div>
+                </div>
+                <!-- small ad spot -->
+                <div class="mt-4 ad-spot rounded-xl py-2 px-3 text-xs flex justify-between"><span><i class="fas fa-store"></i> global shop</span><span class="font-semibold">Sponsored</span></div>
+            </div>
+        </section>
+
+        <!-- ========== BOTTOM CTA / QUIZ + AFFILIATE ========== -->
+        <section class="mb-10 grid md:grid-cols-3 gap-4">
+            <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 text-white rounded-2xl p-5 flex items-center justify-between">
+                <div><span class="text-sm font-medium opacity-90">champions league quiz</span><p class="text-xl font-bold">🏆 golden boot race</p></div>
+                <button class="bg-white text-indigo-700 px-5 py-2 rounded-full text-sm font-semibold shadow">start</button>
+            </div>
+            <div class="bg-gray-800 text-white rounded-2xl p-5 flex items-center justify-between">
+                <div><span class="text-sm font-medium opacity-90">betting offer</span><p class="text-xl font-bold">💰 Bet365 deposit bonus</p></div>
+                <button class="bg-amber-400 text-gray-900 px-5 py-2 rounded-full text-sm font-semibold">join</button>
+            </div>
+            <div class="bg-white border-2 border-amber-200 rounded-2xl p-5 flex items-center justify-between">
+                <div><span class="text-sm font-medium text-gray-500">share hub</span><p class="text-xl font-bold text-gray-800"><i class="fab fa-whatsapp text-green-500"></i> <i class="fab fa-x-twitter"></i> <i class="fab fa-facebook text-blue-600"></i></p></div>
+                <span class="text-xs text-gray-400">tag a friend</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER (generic, no country mention) ========== -->
+    <footer class="bg-white border-t border-gray-200 py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+                <div>
+                    <h5 class="font-bold text-gray-800 mb-3">Foot5Star & News Hub</h5>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="#" class="hover:text-indigo-600">About</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">Contact</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">Privacy policy</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">Terms</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-gray-800 mb-3">Categories</h5>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="/football" class="hover:text-indigo-600">Football</a></li>
+                        <li><a href="/predictions" class="hover:text-indigo-600">Predictions</a></li>
+                        <li><a href="/news" class="hover:text-indigo-600">Trending News</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">Quizzes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-gray-800 mb-3">Follow us</h5>
+                    <div class="flex space-x-4 text-2xl text-gray-500">
+                        <a href="#" class="hover:text-indigo-600"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" class="hover:text-indigo-600"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="hover:text-indigo-600"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-indigo-600"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <div class="mt-4 ad-spot rounded-xl p-3 text-center text-xs">
+                        <i class="fas fa-ad"></i> Ad space – 300x250
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold text-gray-800 mb-3">Subscribe (no login)</h5>
+                    <div class="flex"><input type="email" placeholder="Email" class="rounded-l-lg p-2 border text-sm w-full"><button class="bg-indigo-600 text-white px-3 rounded-r-lg text-sm">→</button></div>
+                    <p class="text-xs text-gray-400 mt-2">weekly predictions & news</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 mt-6 pt-4 text-center text-xs text-gray-400">
+                © 2025 Foot5Star & News Hub. No login needed, just smart content.
+            </div>
+        </div>
+    </footer>
+
+    <!-- floating share buttons -->
+    <div class="fixed bottom-5 right-5 bg-indigo-600 text-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-indigo-700">
+        <i class="fas fa-share-alt text-xl"></i>
+    </div>
+    <div class="fixed left-5 bottom-5 hidden lg:block text-xs bg-white/70 backdrop-blur px-3 py-2 rounded-full shadow-sm">
+        🔗 share /football  •  /news
+    </div>
+</body>
+</html>

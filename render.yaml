@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: footballnews
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: footballnews-db
+          property: connectionString
+    database:
+      name: footballnews-db
+      plan: free
+      databaseName: footballnews
+      user: footballnews
+

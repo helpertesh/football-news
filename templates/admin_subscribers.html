@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Subscribers - Admin{% endblock %}
+
+{% block content %}
+    <div class="mb-8">
+        <div class="flex justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-bold mb-2">📧 Email Subscribers</h1>
+                <p class="text-gray-500">Manage your newsletter subscribers</p>
+            </div>
+            <div class="flex gap-3">
+                <a href="/admin/subscribers/send" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition font-semibold">
+                    <i class="fas fa-paper-plane mr-2"></i> Send Newsletter
+                </a>
+                <a href="/admin/subscribers/export" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                    <i class="fas fa-download mr-2"></i> Export CSV
+                </a>
+                <a href="/admin" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition font-semibold">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Admin
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="grid md:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm mb-1">Total Subscribers</p>
+                    <p class="text-3xl font-bold text-gray-900">{{ total_count }}</p>
+                </div>
+                <div class="bg-indigo-100 rounded-full p-4">
+                    <i class="fas fa-users text-indigo-600 text-2xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm mb-1">Active Subscribers</p>
+                    <p class="text-3xl font-bold text-green-600">{{ active_count }}</p>
+                </div>
+                <div class="bg-green-100 rounded-full p-4">
+                    <i class="fas fa-check-circle text-green-600 text-2xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 text-sm mb-1">Inactive</p>
+                    <p class="text-3xl font-bold text-gray-400">{{ total_count - active_count }}</p>
+                </div>
+                <div class="bg-gray-100 rounded-full p-4">
+                    <i class="fas fa-ban text-gray-400 text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscribers List -->
+    {% if subscribers %}
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">Date Subscribed</th>
+                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for subscriber in subscribers %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-gray-400 mr-2"></i>
+                                    <span class="font-medium text-gray-900">{{ subscriber.email }}</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-500">
+                                {{ subscriber.date_subscribed.strftime('%B %d, %Y at %I:%M %p') }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {% if subscriber.active %}
+                                    <span class="px-3 py-1 text-xs rounded-full bg-green-100 text-green-800 font-semibold">
+                                        <i class="fas fa-check-circle mr-1"></i> Active
+                                    </span>
+                                {% else %}
+                                    <span class="px-3 py-1 text-xs rounded-full bg-gray-100 text-gray-800 font-semibold">
+                                        <i class="fas fa-ban mr-1"></i> Inactive
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex gap-2">
+                                    {% if subscriber.active %}
+                                        <form method="POST" action="/admin/subscribers/unsubscribe/{{ subscriber.id }}" class="inline" onsubmit="return confirm('Unsubscribe {{ subscriber.email }}?');">
+                                            <button type="submit" class="text-amber-600 hover:text-amber-800" title="Unsubscribe">
+                                                <i class="fas fa-ban"></i>
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <form method="POST" action="/admin/subscribers/resubscribe/{{ subscriber.id }}" class="inline">
+                                            <button type="submit" class="text-green-600 hover:text-green-800" title="Resubscribe">
+                                                <i class="fas fa-check-circle"></i>
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                    <form method="POST" action="/admin/subscribers/delete/{{ subscriber.id }}" class="inline" onsubmit="return confirm('Permanently delete {{ subscriber.email }}? This cannot be undone.');">
+                                        <button type="submit" class="text-red-600 hover:text-red-800" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="bg-white rounded-xl p-12 text-center">
+            <div class="text-6xl mb-4">📧</div>
+            <h3 class="text-2xl font-bold text-gray-700 mb-2">No subscribers yet</h3>
+            <p class="text-gray-500 mb-6">Subscribers will appear here when they sign up via the footer form.</p>
+        </div>
+    {% endif %}
+
+    <!-- Email Sending Guide -->
+    <div class="mt-8 bg-blue-50 border border-blue-200 rounded-xl p-6">
+        <h3 class="text-xl font-bold text-gray-900 mb-3">
+            <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+            How to Send Emails to Subscribers
+        </h3>
+        <div class="text-gray-700 space-y-3">
+            <p><strong>Option 1: Export and Use Email Service</strong></p>
+            <ol class="list-decimal pl-6 space-y-2">
+                <li>Click "Export CSV" button above to download all active subscriber emails</li>
+                <li>Import the CSV into an email service like:
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li><strong>Mailchimp</strong> - Free for up to 500 subscribers</li>
+                        <li><strong>SendGrid</strong> - Free for 100 emails/day</li>
+                        <li><strong>Brevo (formerly Sendinblue)</strong> - Free for 300 emails/day</li>
+                        <li><strong>Gmail/Outlook</strong> - Use BCC to send to multiple recipients</li>
+                    </ul>
+                </li>
+                <li>Create your newsletter content and send!</li>
+            </ol>
+            
+            <p class="mt-4"><strong>Option 2: Add Email Sending to Admin Panel</strong></p>
+            <p class="text-sm">You can add email sending functionality directly in the admin panel. This requires:</p>
+            <ul class="list-disc pl-6 space-y-1 text-sm">
+                <li>Email service credentials (SMTP settings)</li>
+                <li>Python email library (Flask-Mail or similar)</li>
+                <li>Email template system</li>
+            </ul>
+            <p class="text-sm mt-2">Contact your developer to add this feature if needed.</p>
+        </div>
+    </div>
+{% endblock %}
+

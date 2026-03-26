@@ -1,0 +1,9 @@
+# PythonAnywhere specific requirements
+# Install these in PythonAnywhere console
+
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Werkzeug==3.0.1
+
+# Note: gunicorn is NOT needed for PythonAnywhere (they use their own WSGI server)
+

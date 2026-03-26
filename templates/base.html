@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Foot5Star & News Hub | Global Football{% endblock %}</title>
+    <!-- Font Awesome 6 + Google Fonts Inter -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- custom smoothness -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+        * { font-family: 'Inter', system-ui, sans-serif; }
+        .card-hover { transition: all 0.2s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+        .poll-option:hover { background: #f3f4f6; cursor: pointer; }
+        .ad-spot { background: linear-gradient(145deg, #f9fafb, #f3f4f6); border: 1px dashed #d1d5db; }
+        
+        /* Mobile Menu Animations */
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.menu-open {
+            max-height: 500px;
+        }
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 25;
+        }
+        .mobile-menu-overlay.show {
+            display: block;
+        }
+        
+        /* Background Image */
+        body {
+            {% if background_image %}
+            background-image: url('{{ background_image }}');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            {% else %}
+            background: #f9fafb;
+            {% endif %}
+        }
+        
+        /* Overlay for better readability */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            {% if background_image %}
+            background: rgba(255, 255, 255, 0.85);
+            {% endif %}
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+    <!-- ========== HEADER AD BANNER ========== -->
+    {% if header_ads and header_ads|length > 0 %}
+        {% for ad in header_ads[:1] %}
+            <div class="bg-gray-100 border-b border-gray-200" style="min-height: 50px;">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+                    <div class="flex justify-center items-center">
+                        {% if ad.ad_type == 'adsense' or ad.ad_type == 'custom' %}
+                            <div class="w-full text-center">
+                                {% if ad.ad_code %}
+                                    {{ ad.ad_code|safe }}
+                                {% else %}
+                                    <p class="text-red-500 text-sm">⚠️ Ad code is empty for: {{ ad.name }}</p>
+                                {% endif %}
+                            </div>
+                        {% elif ad.ad_type == 'affiliate' %}
+                            <a href="{{ ad.affiliate_url }}" target="_blank" rel="nofollow" class="block w-full text-center hover:opacity-90 transition">
+                                {% if ad.image_url %}
+                                    <img src="{{ ad.image_url }}" alt="{{ ad.affiliate_text or ad.name }}" class="mx-auto max-h-20">
+                                {% else %}
+                                    <span class="text-indigo-600 font-medium">{{ ad.affiliate_text or ad.name }}</span>
+                                {% endif %}
+                            </a>
+                        {% elif ad.ad_type == 'banner' and ad.image_url %}
+                            <a href="{{ ad.affiliate_url or '#' }}" target="_blank" rel="nofollow" class="block w-full text-center">
+                                <img src="{{ ad.image_url }}" alt="{{ ad.name }}" class="mx-auto max-h-20">
+                            </a>
+                        {% else %}
+                            <p class="text-orange-500 text-sm">⚠️ Ad type mismatch: {{ ad.ad_type }} for {{ ad.name }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <!-- Debug: Show if no header ads -->
+        <div class="bg-yellow-100 text-yellow-800 text-xs p-2 text-center" style="display: none;">
+            Debug: header_ads = {{ header_ads }}, length = {{ header_ads|length if header_ads else 0 }}
+        </div>
+    {% endif %}
+
+    <!-- ========== HEADER ========== -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-30 backdrop-blur-sm bg-white/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo + brand -->
+                <div class="flex items-center space-x-2">
+                    <a href="/" class="text-2xl font-black text-indigo-700">⚽ F5<span class="text-amber-600">★</span>N</a>
+                    <span class="hidden md:block text-sm font-medium text-gray-500 border-l border-gray-300 pl-3">Foot5Star & News Hub</span>
+                </div>
+                
+                <!-- Desktop menu -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2 font-medium">
+                    <a href="/" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Home</a>
+                    <a href="/football" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Football</a>
+                    <a href="/predictions" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Predictions</a>
+                    <a href="/news" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Trending News</a>
+                    <a href="/quiz" class="px-4 py-2 rounded-full text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Quiz</a>
+                </nav>
+                
+                <!-- Mobile + social icons -->
+                <div class="flex items-center gap-2">
+                    <a href="#" class="hidden sm:block text-gray-500 hover:text-indigo-600"><i class="fab fa-whatsapp text-xl"></i></a>
+                    <a href="#" class="hidden sm:block text-gray-500 hover:text-indigo-600"><i class="fab fa-x-twitter text-xl"></i></a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition focus:outline-none focus:ring-2 focus:ring-indigo-500" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                        <i id="menu-icon" class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu dropdown -->
+            <div id="mobile-menu" class="md:hidden border-t border-gray-200 bg-white shadow-lg">
+                <nav class="flex flex-col space-y-1 px-4 py-4 font-medium">
+                    <a href="/" class="px-4 py-3 rounded-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition flex items-center" onclick="closeMobileMenu()">
+                        <i class="fas fa-home mr-3 w-5"></i> Home
+                    </a>
+                    <a href="/football" class="px-4 py-3 rounded-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition flex items-center" onclick="closeMobileMenu()">
+                        <i class="fas fa-futbol mr-3 w-5"></i> Football
+                    </a>
+                    <a href="/predictions" class="px-4 py-3 rounded-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition flex items-center" onclick="closeMobileMenu()">
+                        <i class="fas fa-calendar-check mr-3 w-5"></i> Predictions
+                    </a>
+                    <a href="/news" class="px-4 py-3 rounded-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition flex items-center" onclick="closeMobileMenu()">
+                        <i class="fas fa-bolt mr-3 w-5"></i> Trending News
+                    </a>
+                    <a href="/quiz" class="px-4 py-3 rounded-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition flex items-center" onclick="closeMobileMenu()">
+                        <i class="fas fa-square-poll-vertical mr-3 w-5"></i> Quiz
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+                {% for category, message in messages %}
+                    <div class="bg-{{ 'green' if category == 'success' else 'red' }}-100 border border-{{ 'green' if category == 'success' else 'red' }}-400 text-{{ 'green' if category == 'success' else 'red' }}-700 px-4 py-3 rounded relative mb-4" role="alert">
+                        <span class="block sm:inline">{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-white border-t border-gray-200 py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+                <div>
+                    <h5 class="font-bold text-gray-800 mb-3">Foot5Star & News Hub</h5>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="/about" class="hover:text-indigo-600">About</a></li>
+                        <li><a href="/contact" class="hover:text-indigo-600">Contact</a></li>
+                        <li><a href="/privacy" class="hover:text-indigo-600">Privacy policy</a></li>
+                        <li><a href="/terms" class="hover:text-indigo-600">Terms</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-gray-800 mb-3">Categories</h5>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="/football" class="hover:text-indigo-600">Football</a></li>
+                        <li><a href="/predictions" class="hover:text-indigo-600">Predictions</a></li>
+                        <li><a href="/news" class="hover:text-indigo-600">Trending News</a></li>
+                        <li><a href="/quiz" class="hover:text-indigo-600">Quizzes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-gray-800 mb-3">Follow us</h5>
+                    <div class="flex space-x-4 text-2xl text-gray-500">
+                        <a href="#" class="hover:text-indigo-600" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://wa.me/254712919229" target="_blank" class="hover:text-green-600" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="hover:text-indigo-600" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-gray-900" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3">
+                        <a href="https://wa.me/254712919229" target="_blank" class="hover:text-green-600">Contact: +254 712 919 229</a>
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-gray-800 mb-3">Subscribe</h5>
+                    <form method="POST" action="/subscribe" class="flex">
+                        <input type="email" name="email" placeholder="Email" required class="rounded-l-lg p-2 border text-sm w-full focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        <button type="submit" class="bg-indigo-600 text-white px-3 rounded-r-lg text-sm hover:bg-indigo-700 transition">→</button>
+                    </form>
+                    <p class="text-xs text-gray-400 mt-2">weekly predictions & news</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 mt-6 pt-4 text-center text-xs text-gray-400">
+                © 2025 Foot5Star & News Hub. No login needed, just smart content.
+            </div>
+            
+            <!-- Footer Ads -->
+            {% if footer_ads %}
+                <div class="border-t border-gray-200 mt-6 pt-6">
+                    {% for ad in footer_ads[:1] %}
+                        <div class="flex justify-center items-center">
+                            {% if ad.ad_type == 'adsense' or ad.ad_type == 'custom' %}
+                                <div class="w-full text-center">
+                                    {{ ad.ad_code|safe }}
+                                </div>
+                            {% elif ad.ad_type == 'affiliate' %}
+                                <a href="{{ ad.affiliate_url }}" target="_blank" rel="nofollow" class="block w-full text-center hover:opacity-90 transition">
+                                    {% if ad.image_url %}
+                                        <img src="{{ ad.image_url }}" alt="{{ ad.affiliate_text or ad.name }}" class="mx-auto max-h-20">
+                                    {% else %}
+                                        <span class="text-indigo-600 font-medium">{{ ad.affiliate_text or ad.name }}</span>
+                                    {% endif %}
+                                </a>
+                            {% elif ad.ad_type == 'banner' and ad.image_url %}
+                                <a href="{{ ad.affiliate_url or '#' }}" target="_blank" rel="nofollow" class="block w-full text-center">
+                                    <img src="{{ ad.image_url }}" alt="{{ ad.name }}" class="mx-auto max-h-20">
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+    
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const icon = document.getElementById('menu-icon');
+            
+            if (menu.classList.contains('menu-open')) {
+                closeMobileMenu();
+            } else {
+                menu.classList.add('menu-open');
+                overlay.classList.add('show');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                // Prevent body scroll when menu is open
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const icon = document.getElementById('menu-icon');
+            
+            menu.classList.remove('menu-open');
+            overlay.classList.remove('show');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+            // Restore body scroll
+            document.body.style.overflow = '';
+        }
+        
+        // Close menu when clicking on a link (handled by onclick in links)
+        // Close menu on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Foot5Star & News Hub{% endblock %}
+
+{% block content %}
+    <div class="max-w-4xl mx-auto">
+        <!-- Back button -->
+        <div class="mb-6">
+            <a href="/{{ post.category }}" class="text-indigo-600 hover:underline inline-flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Back to {{ post.category|title }}
+            </a>
+        </div>
+
+        <!-- Post Content -->
+        <article class="bg-white rounded-xl overflow-hidden shadow-lg">
+            {% if post.image_url %}
+                <div class="bg-gray-50 py-4">
+                    <img src="{{ post.image_url }}" class="w-full max-w-full h-auto object-contain mx-auto" alt="{{ post.title }}">
+                    <p class="text-xs text-gray-500 text-center py-2">Image credit: Wikimedia Commons</p>
+                </div>
+            {% endif %}
+            
+            <div class="p-6 md:p-10">
+                <!-- Category and Date -->
+                <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                    <span class="text-xs font-semibold bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full">
+                        {{ post.category|title }}
+                    </span>
+                    <span class="text-sm text-gray-500">
+                        <i class="far fa-clock mr-1"></i> {{ post.date.strftime('%B %d, %Y at %I:%M %p') }}
+                    </span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-3xl md:text-4xl font-bold mb-6 text-gray-900">{{ post.title }}</h1>
+
+                <!-- Full Content -->
+                <div class="prose prose-lg max-w-none text-gray-700 whitespace-pre-wrap leading-relaxed mb-8">
+                    {{ post.content }}
+                </div>
+
+                <!-- Post-Specific Ads (Top) -->
+                {% if post_ads %}
+                    <div class="my-8 border-t border-gray-200 pt-6">
+                        {% for ad in post_ads %}
+                            <div class="mb-6">
+                                {% if ad.ad_type == 'adsense' or ad.ad_type == 'custom' %}
+                                    <div class="ad-spot rounded-xl p-4 text-center">
+                                        {{ ad.ad_code|safe }}
+                                    </div>
+                                {% elif ad.ad_type == 'affiliate' %}
+                                    <a href="{{ ad.affiliate_url }}" target="_blank" rel="nofollow" class="block ad-spot rounded-xl p-4 text-center hover:bg-gray-100 transition">
+                                        {% if ad.image_url %}
+                                            <img src="{{ ad.image_url }}" alt="{{ ad.affiliate_text or ad.name }}" class="mx-auto rounded-lg mb-2 max-w-full">
+                                        {% endif %}
+                                        <span class="text-indigo-600 font-medium">{{ ad.affiliate_text or ad.name }}</span>
+                                    </a>
+                                {% elif ad.ad_type == 'banner' and ad.image_url %}
+                                    <a href="{{ ad.affiliate_url or '#' }}" target="_blank" rel="nofollow" class="block">
+                                        <img src="{{ ad.image_url }}" alt="{{ ad.name }}" class="w-full rounded-lg">
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Additional Images -->
+                {% if post.images %}
+                    <div class="space-y-6 mb-8">
+                        {% for image in post.images|sort(attribute='order') %}
+                            <div class="border-t border-gray-200 pt-6">
+                                <div class="bg-gray-50 py-4 rounded-lg">
+                                    <img src="{{ image.image_url }}" alt="Post image {{ loop.index }}" 
+                                        class="w-full max-w-full h-auto object-contain mx-auto rounded-lg shadow-md mb-2">
+                                </div>
+                                {% if image.description %}
+                                    <p class="text-sm text-gray-600 italic mb-1">{{ image.description }}</p>
+                                {% endif %}
+                                <p class="text-xs text-gray-500">Image credit: Wikimedia Commons</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Videos -->
+                {% if post.videos %}
+                    <div class="space-y-6 mb-8">
+                        {% for video in post.videos|sort(attribute='order') %}
+                            <div class="border-t border-gray-200 pt-6">
+                                {% if video.video_type == 'youtube' %}
+                                    {# Extract YouTube video ID #}
+                                    {% set video_id = video.video_url.split('v=')[1].split('&')[0] if 'v=' in video.video_url else video.video_url.split('/')[-1] %}
+                                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-md mb-3">
+                                        <iframe src="https://www.youtube.com/embed/{{ video_id }}" 
+                                            frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                            allowfullscreen class="w-full h-full"></iframe>
+                                    </div>
+                                {% elif video.video_type == 'vimeo' %}
+                                    {% set video_id = video.video_url.split('/')[-1] %}
+                                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-md mb-3">
+                                        <iframe src="https://player.vimeo.com/video/{{ video_id }}" 
+                                            frameborder="0" allow="autoplay; fullscreen; picture-in-picture" 
+                                            allowfullscreen class="w-full h-full"></iframe>
+                                    </div>
+                                {% else %}
+                                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-md mb-3 bg-black">
+                                        <video controls class="w-full h-full">
+                                            <source src="{{ video.video_url }}" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                {% endif %}
+                                {% if video.description %}
+                                    <p class="text-sm text-gray-600 italic">{{ video.description }}</p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Share buttons -->
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <p class="text-sm text-gray-600 mb-3">Share this post:</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
+                            <i class="fab fa-facebook mr-2"></i> Facebook
+                        </a>
+                        <a href="#" class="bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition text-sm">
+                            <i class="fab fa-x-twitter mr-2"></i> Twitter
+                        </a>
+                        <a href="#" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm">
+                            <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Related Posts -->
+        <div class="mt-12">
+            <h2 class="text-2xl font-bold mb-6">More {{ post.category|title }} Posts</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                {% if related_posts and related_posts|length > 0 %}
+                    {% for related in related_posts %}
+                        <a href="/post/{{ related.id }}" class="bg-white rounded-xl overflow-hidden shadow-md card-hover block">
+                            {% if related.image_url %}
+                                <div>
+                                    <img src="{{ related.image_url }}" class="w-full h-48 object-cover" alt="{{ related.title }}">
+                                    <p class="text-xs text-gray-400 text-center py-1 bg-gray-50">Image credit: Wikimedia Commons</p>
+                                </div>
+                            {% endif %}
+                            <div class="p-5">
+                                <h3 class="font-bold text-xl mb-2">{{ related.title }}</h3>
+                                <p class="text-gray-600 text-sm mb-3 line-clamp-3">{{ related.content }}</p>
+                                <span class="text-xs text-gray-400">{{ related.date.strftime('%d %b %Y') }}</span>
+                            </div>
+                        </a>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-gray-500">No related posts found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

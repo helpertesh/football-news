@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Ad - Admin{% endblock %}
+
+{% block content %}
+    <div class="max-w-4xl mx-auto">
+        <div class="mb-8">
+            <a href="/admin/ads" class="text-indigo-600 hover:underline mb-4 inline-block">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Ads
+            </a>
+            <h1 class="text-4xl font-bold mb-2">Edit Ad</h1>
+        </div>
+
+        <form method="POST" class="bg-white rounded-xl shadow-sm p-8">
+            <div class="mb-6">
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Ad Name *</label>
+                <input type="text" id="name" name="name" value="{{ ad.name }}" required 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label for="ad_type" class="block text-sm font-medium text-gray-700 mb-2">Ad Type *</label>
+                    <select id="ad_type" name="ad_type" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="adsense" {% if ad.ad_type == 'adsense' %}selected{% endif %}>Google AdSense</option>
+                        <option value="affiliate" {% if ad.ad_type == 'affiliate' %}selected{% endif %}>Affiliate Link</option>
+                        <option value="banner" {% if ad.ad_type == 'banner' %}selected{% endif %}>Banner Ad</option>
+                        <option value="custom" {% if ad.ad_type == 'custom' %}selected{% endif %}>Custom HTML/Code</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="position" class="block text-sm font-medium text-gray-700 mb-2">Position *</label>
+                    <select id="position" name="position" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="hero" {% if ad.position == 'hero' %}selected{% endif %}>Hero (Homepage Sidebar)</option>
+                        <option value="sidebar" {% if ad.position == 'sidebar' %}selected{% endif %}>Sidebar</option>
+                        <option value="inline" {% if ad.position == 'inline' %}selected{% endif %}>Inline (Between Content)</option>
+                        <option value="bottom" {% if ad.position == 'bottom' %}selected{% endif %}>Bottom</option>
+                        <option value="header" {% if ad.position == 'header' %}selected{% endif %}>Header</option>
+                        <option value="footer" {% if ad.position == 'footer' %}selected{% endif %}>Footer</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- AdSense / Custom Code -->
+            <div id="ad_code_section" class="mb-6" style="display: {% if ad.ad_type == 'adsense' or ad.ad_type == 'custom' %}block{% else %}none{% endif %};">
+                <label for="ad_code" class="block text-sm font-medium text-gray-700 mb-2">Ad Code (HTML/JavaScript)</label>
+                <textarea id="ad_code" name="ad_code" rows="6"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-mono text-sm">{{ ad.ad_code or '' }}</textarea>
+                <p class="text-xs text-gray-500 mt-1">For Google AdSense, paste the entire script tag and div</p>
+            </div>
+
+            <!-- Affiliate Link Fields -->
+            <div id="affiliate_section" class="mb-6" style="display: {% if ad.ad_type == 'affiliate' %}block{% else %}none{% endif %};">
+                <div class="mb-4">
+                    <label for="affiliate_url" class="block text-sm font-medium text-gray-700 mb-2">Affiliate URL *</label>
+                    <input type="url" id="affiliate_url" name="affiliate_url" value="{{ ad.affiliate_url or '' }}"
+                        placeholder="https://example.com/affiliate-link?ref=yourid"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div class="mb-4">
+                    <label for="affiliate_text" class="block text-sm font-medium text-gray-700 mb-2">Link Text</label>
+                    <input type="text" id="affiliate_text" name="affiliate_text" value="{{ ad.affiliate_text or '' }}"
+                        placeholder="e.g., Bet365 - Get Bonus"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="affiliate_image" class="block text-sm font-medium text-gray-700 mb-2">Banner Image URL (Optional)</label>
+                    <input type="url" id="affiliate_image" name="image_url" value="{{ ad.image_url or '' }}"
+                        placeholder="https://example.com/banner.jpg"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+            </div>
+
+            <!-- Banner Ad Image -->
+            <div id="banner_section" class="mb-6" style="display: {% if ad.ad_type == 'banner' %}block{% else %}none{% endif %};">
+                <label for="banner_image" class="block text-sm font-medium text-gray-700 mb-2">Banner Image URL *</label>
+                <input type="url" id="banner_image" name="image_url" value="{{ ad.image_url or '' }}"
+                    placeholder="https://example.com/banner.jpg"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                {% if ad.image_url %}
+                    <img src="{{ ad.image_url }}" alt="Current banner" class="mt-2 max-w-xs rounded-lg border border-gray-300">
+                {% endif %}
+                <p class="text-xs text-gray-500 mt-1">Recommended size: 300x250 for sidebar, 728x90 for header</p>
+            </div>
+
+            <div class="mb-6">
+                <label class="flex items-center">
+                    <input type="checkbox" name="active" {% if ad.active %}checked{% endif %} class="mr-2">
+                    <span class="text-sm font-medium text-gray-700">Active (visible on site)</span>
+                </label>
+            </div>
+
+            <div class="flex gap-4">
+                <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                    Update Ad
+                </button>
+                <a href="/admin/ads" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 transition font-semibold">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('ad_type').addEventListener('change', function() {
+            const type = this.value;
+            document.getElementById('ad_code_section').style.display = (type === 'adsense' || type === 'custom') ? 'block' : 'none';
+            document.getElementById('affiliate_section').style.display = (type === 'affiliate') ? 'block' : 'none';
+            document.getElementById('banner_section').style.display = (type === 'banner') ? 'block' : 'none';
+        });
+    </script>
+{% endblock %}
+

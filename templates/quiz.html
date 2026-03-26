@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz & Polls - Foot5Star & News Hub{% endblock %}
+
+{% block content %}
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold mb-2">📊 Quiz & Polls</h1>
+        <p class="text-gray-500">Participate in our polls and quizzes</p>
+    </div>
+
+    {% if quizzes_with_ads %}
+        <div class="space-y-8">
+            {% for item in quizzes_with_ads %}
+                {% set quiz = item.quiz %}
+                {% set quiz_ads = item.ads %}
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden" id="quiz-{{ quiz.id }}">
+                    <!-- Quiz Header -->
+                    <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 text-white p-6">
+                        <h2 class="text-2xl md:text-3xl font-bold uppercase mb-2">{{ quiz.question }}</h2>
+                        <p class="text-indigo-100 text-sm">
+                            <i class="far fa-clock mr-1"></i> {{ quiz.date.strftime('%B %d, %Y') }}
+                        </p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- Quiz-Specific Ads (Top) -->
+                        {% if quiz_ads %}
+                            <div class="mb-6 border-b border-gray-200 pb-6">
+                                {% for ad in quiz_ads %}
+                                    <div class="mb-4">
+                                        {% if ad.ad_type == 'adsense' or ad.ad_type == 'custom' %}
+                                            <div class="ad-spot rounded-xl p-4 text-center bg-gray-50">
+                                                {{ ad.ad_code|safe }}
+                                            </div>
+                                        {% elif ad.ad_type == 'affiliate' %}
+                                            <a href="{{ ad.affiliate_url }}" target="_blank" rel="nofollow" class="block ad-spot rounded-xl p-4 text-center hover:bg-gray-100 transition bg-gray-50">
+                                                {% if ad.image_url %}
+                                                    <img src="{{ ad.image_url }}" alt="{{ ad.affiliate_text or ad.name }}" class="mx-auto rounded-lg mb-2 max-w-full">
+                                                {% endif %}
+                                                <span class="text-indigo-600 font-medium">{{ ad.affiliate_text or ad.name }}</span>
+                                            </a>
+                                        {% elif ad.ad_type == 'banner' and ad.image_url %}
+                                            <a href="{{ ad.affiliate_url or '#' }}" target="_blank" rel="nofollow" class="block">
+                                                <img src="{{ ad.image_url }}" alt="{{ ad.name }}" class="w-full rounded-lg">
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% set total_votes = quiz.votes1 + quiz.votes2 + quiz.votes3 + quiz.votes4 %}
+                        {% set percentages = {
+                            '1': (quiz.votes1 / total_votes * 100) if total_votes > 0 else 0,
+                            '2': (quiz.votes2 / total_votes * 100) if total_votes > 0 else 0,
+                            '3': (quiz.votes3 / total_votes * 100) if total_votes > 0 else 0,
+                            '4': (quiz.votes4 / total_votes * 100) if total_votes > 0 else 0
+                        } %}
+                        
+                        <div class="space-y-3 mb-6">
+                            <!-- Option 1 -->
+                            <div class="quiz-option border-2 border-gray-200 rounded-2xl overflow-hidden hover:border-indigo-500 transition cursor-pointer flex items-center bg-white" 
+                                 data-quiz-id="{{ quiz.id }}" data-option="1" id="option-{{ quiz.id }}-1">
+                                <div class="w-24 h-24 bg-indigo-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                                    {% if quiz.option1_image %}
+                                        <img src="{{ quiz.option1_image }}" alt="{{ quiz.option1 }}" class="w-full h-full object-cover">
+                                    {% else %}
+                                        <i class="fas fa-user text-indigo-400 text-3xl"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-1 px-4 py-3 flex items-center justify-between">
+                                    <span class="font-semibold text-gray-800">{{ quiz.option1 }}</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="quiz-percentage text-sm font-medium text-gray-600" id="percent-{{ quiz.id }}-1">
+                                            {% if total_votes > 0 %}{{ "%.0f"|format(percentages['1']) }}%{% else %}0%{% endif %}
+                                        </span>
+                                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center option-radio">
+                                            <i class="fas fa-check text-white text-xs hidden option-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Option 2 -->
+                            <div class="quiz-option border-2 border-gray-200 rounded-2xl overflow-hidden hover:border-indigo-500 transition cursor-pointer flex items-center bg-white" 
+                                 data-quiz-id="{{ quiz.id }}" data-option="2" id="option-{{ quiz.id }}-2">
+                                <div class="w-24 h-24 bg-indigo-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                                    {% if quiz.option2_image %}
+                                        <img src="{{ quiz.option2_image }}" alt="{{ quiz.option2 }}" class="w-full h-full object-cover">
+                                    {% else %}
+                                        <i class="fas fa-user text-indigo-400 text-3xl"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-1 px-4 py-3 flex items-center justify-between">
+                                    <span class="font-semibold text-gray-800">{{ quiz.option2 }}</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="quiz-percentage text-sm font-medium text-gray-600" id="percent-{{ quiz.id }}-2">
+                                            {% if total_votes > 0 %}{{ "%.0f"|format(percentages['2']) }}%{% else %}0%{% endif %}
+                                        </span>
+                                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center option-radio">
+                                            <i class="fas fa-check text-white text-xs hidden option-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Option 3 -->
+                            {% if quiz.option3 %}
+                            <div class="quiz-option border-2 border-gray-200 rounded-2xl overflow-hidden hover:border-indigo-500 transition cursor-pointer flex items-center bg-white" 
+                                 data-quiz-id="{{ quiz.id }}" data-option="3" id="option-{{ quiz.id }}-3">
+                                <div class="w-24 h-24 bg-indigo-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                                    {% if quiz.option3_image %}
+                                        <img src="{{ quiz.option3_image }}" alt="{{ quiz.option3 }}" class="w-full h-full object-cover">
+                                    {% else %}
+                                        <i class="fas fa-user text-indigo-400 text-3xl"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-1 px-4 py-3 flex items-center justify-between">
+                                    <span class="font-semibold text-gray-800">{{ quiz.option3 }}</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="quiz-percentage text-sm font-medium text-gray-600" id="percent-{{ quiz.id }}-3">
+                                            {% if total_votes > 0 %}{{ "%.0f"|format(percentages['3']) }}%{% else %}0%{% endif %}
+                                        </span>
+                                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center option-radio">
+                                            <i class="fas fa-check text-white text-xs hidden option-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            <!-- Option 4 -->
+                            {% if quiz.option4 %}
+                            <div class="quiz-option border-2 border-gray-200 rounded-2xl overflow-hidden hover:border-indigo-500 transition cursor-pointer flex items-center bg-white" 
+                                 data-quiz-id="{{ quiz.id }}" data-option="4" id="option-{{ quiz.id }}-4">
+                                <div class="w-24 h-24 bg-indigo-100 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                                    {% if quiz.option4_image %}
+                                        <img src="{{ quiz.option4_image }}" alt="{{ quiz.option4 }}" class="w-full h-full object-cover">
+                                    {% else %}
+                                        <i class="fas fa-user text-indigo-400 text-3xl"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-1 px-4 py-3 flex items-center justify-between">
+                                    <span class="font-semibold text-gray-800">{{ quiz.option4 }}</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="quiz-percentage text-sm font-medium text-gray-600" id="percent-{{ quiz.id }}-4">
+                                            {% if total_votes > 0 %}{{ "%.0f"|format(percentages['4']) }}%{% else %}0%{% endif %}
+                                        </span>
+                                        <div class="w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center option-radio">
+                                            <i class="fas fa-check text-white text-xs hidden option-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Vote Count -->
+                        <div class="text-center text-sm text-gray-500 pt-4 border-t">
+                            <span id="vote-count-{{ quiz.id }}">👥 <strong>{{ total_votes }}</strong> votes</span>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% elif not quizzes_with_ads %}
+        <div class="bg-white rounded-xl p-12 text-center">
+            <div class="text-6xl mb-4">📊</div>
+            <h3 class="text-2xl font-bold text-gray-700 mb-2">No quizzes yet</h3>
+            <p class="text-gray-500 mb-6">There are no active quizzes or polls yet.</p>
+            <a href="/admin" class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition">
+                Create Your First Quiz
+            </a>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.quiz-option').forEach(option => {
+        option.addEventListener('click', function() {
+            const quizId = this.dataset.quizId;
+            const optionNum = parseInt(this.dataset.option);
+            
+            // Disable all options for this quiz to prevent double voting
+            const quizContainer = document.getElementById(`quiz-${quizId}`);
+            const allOptions = quizContainer.querySelectorAll('.quiz-option');
+            allOptions.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            fetch(`/quiz/vote/${quizId}/${optionNum}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const total = data.total;
+                const percentages = {
+                    1: total > 0 ? Math.round((data.votes1 / total) * 100) : 0,
+                    2: total > 0 ? Math.round((data.votes2 / total) * 100) : 0,
+                    3: total > 0 ? Math.round((data.votes3 / total) * 100) : 0,
+                    4: total > 0 ? Math.round((data.votes4 / total) * 100) : 0
+                };
+                
+                // Update percentages
+                const percent1 = document.getElementById(`percent-${quizId}-1`);
+                const percent2 = document.getElementById(`percent-${quizId}-2`);
+                if (percent1) percent1.textContent = percentages[1] + '%';
+                if (percent2) percent2.textContent = percentages[2] + '%';
+                
+                const percent3 = document.getElementById(`percent-${quizId}-3`);
+                const percent4 = document.getElementById(`percent-${quizId}-4`);
+                if (percent3) percent3.textContent = percentages[3] + '%';
+                if (percent4) percent4.textContent = percentages[4] + '%';
+                
+                // Update vote count
+                const voteCountElement = document.getElementById(`vote-count-${quizId}`);
+                if (voteCountElement) {
+                    voteCountElement.textContent = `👥 ${total} votes`;
+                }
+                
+                // Visual feedback - highlight selected option
+                this.style.borderColor = '#6366f1';
+                this.style.borderWidth = '3px';
+                const radio = this.querySelector('.option-radio');
+                const check = this.querySelector('.option-check');
+                if (radio) {
+                    radio.style.backgroundColor = '#6366f1';
+                    radio.style.borderColor = '#6366f1';
+                }
+                if (check) {
+                    check.classList.remove('hidden');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to submit vote. Please try again.');
+                // Re-enable options on error
+                allOptions.forEach(opt => {
+                    opt.style.pointerEvents = 'auto';
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}
+
